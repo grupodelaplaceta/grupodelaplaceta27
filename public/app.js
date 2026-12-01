@@ -4,6 +4,21 @@ btn?.addEventListener('click', () => {
   btn.setAttribute('aria-expanded', String(open));
 });
 
+// Formato y letra de control del DNI/NIE. PlacetaID repite la comprobación.
+const normalizeDocument = value => {
+  const id = String(value || '').toUpperCase().replace(/[\s.-]/g, '');
+  if (!/^(\d{8}|[XYZ]\d{7})[A-Z]$/.test(id) || ['00000000T', '00000001R', '12345678Z', '99999999R'].includes(id)) return null;
+  const number = Number(id.slice(0, -1).replace(/^[XYZ]/, letter => 'XYZ'.indexOf(letter)));
+  return 'TRWAGMYFPDXBNJZSQVHLCKE'[number % 23] === id.slice(-1) ? id : null;
+};
+const toBytes = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
+// El número solo sale del navegador cifrado con la clave pública de PlacetaID.
+const encryptDocument = async (id, publicKey) => {
+  const key = await crypto.subtle.importKey('spki', toBytes(publicKey), { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']);
+  const encrypted = await crypto.subtle.encrypt({ name: 'RSA-OAEP' }, key, new TextEncoder().encode(id));
+  return btoa(String.fromCharCode(...new Uint8Array(encrypted)));
+};
+
 const signup = document.getElementById('signup');
 if (signup) {
   const button = signup.querySelector('[type="submit"]');
@@ -42,9 +57,16 @@ if (signup) {
     const data = Object.fromEntries(new FormData(signup));
     if (data.password !== data.repeat) return show('mismatch');
     delete data.repeat;
+    const id = normalizeDocument(data.document);
+    delete data.document;
+    if (!id) return show('invalid_document');
     data.acceptPrivacy = Boolean(data.acceptPrivacy);
     button.disabled = true;
     try {
+      const keyResponse = await fetch(`${signup.action}/key`, { signal: AbortSignal.timeout(20000) });
+      const keyData = await keyResponse.json().catch(() => ({}));
+      if (!keyData.publicKey) return show(String(keyData.error || 'failed').toLowerCase());
+      data.encryptedDocument = await encryptDocument(id, keyData.publicKey);
       const response = await fetch(signup.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout(20000) });
       const result = await response.json().catch(() => ({}));
       if (result.error === 'PARENTAL_CONTROL_REQUIRED') junior.classList.add('on');
