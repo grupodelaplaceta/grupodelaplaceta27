@@ -77,7 +77,7 @@ export function pages(t, url) {
     slug, title, desc: desc || lead,
     body: hero({ eyebrow, title, lead, actions, visual, dark })
       + (paragraphs ? section('', `<div class="prose">${paragraphs.map(p => `<p>${p}</p>`).join('')}</div>`) : '')
-      + (items ? section('', grid(items.map(([h, p]) => card({ title: h, text: p })))) : '')
+      + (items ? section(t('Qué ofrece', 'Què ofereix', 'What it offers'), grid(items.map(([h, p]) => card({ title: h, text: p })))) : '')
       + extra
       + (data ? section(t('En breve', 'En resum', 'At a glance'), facts(data)) : ''),
   });
@@ -132,7 +132,7 @@ ${field('repeat', t('Repite la contraseña', 'Repeteix la contrasenya', 'Repeat 
   const legal = (slug, title, lead, blocks) => ({
     slug, title, desc: lead,
     body: hero({ eyebrow: 'Grupo de La Placeta', title, lead })
-      + section('', `<div class="prose">${blocks.map(([id, h, p]) => `<h3${id ? ` id="${id}"` : ''}>${h}</h3><p>${p}</p>`).join('')}</div>`),
+      + section('', `<div class="prose">${blocks.map(([id, h, p]) => `<h2${id ? ` id="${id}"` : ''}>${h}</h2><p>${p}</p>`).join('')}</div>`),
   });
 
   return [
@@ -156,12 +156,12 @@ ${field('repeat', t('Repite la contraseña', 'Repeteix la contrasenya', 'Repeat 
       desc: t('Proyectos educativos, digitales, deportivos y culturales desde Tarragona.', 'Projectes educatius, digitals, esportius i culturals des de Tarragona.', 'Educational, digital, sports and cultural projects from Tarragona.'),
       body: `<div class="hero"><div class="wrap split"><div><p class="eyebrow">${t('Asociación sin ánimo de lucro · Tarragona', 'Associació sense ànim de lucre · Tarragona', 'Non-profit association · Tarragona')}</p><h1>${t('Un universo donde sentirte parte de algo.', 'Un univers on sentir-te part d’alguna cosa.', 'A universe where you belong.')}</h1><p class="lead">${t('Creamos proyectos educativos, digitales, deportivos y culturales para construir comunidad. La Placeta es el ecosistema donde todo cobra forma.', 'Creem projectes educatius, digitals, esportius i culturals per construir comunitat. La Placeta és l’ecosistema on tot pren forma.', 'We create educational, digital, sports and cultural projects to build community. La Placeta is the ecosystem where it all takes shape.')}</p><div class="btns">${btn(url('placetaid') + '#alta', t('Alta en PlacetaID', 'Alta a PlacetaID', 'Sign up for PlacetaID'))}${btn(url('proyectos'), t('Ver proyectos', 'Veure projectes', 'See projects'), true)}</div></div><div class="mosaic">${['junior', 'placetaid', 'nexe', 'voley'].map((k, i) => `<a href="${url(k)}">${[logos.junior, logos.pid, logos.nexe, logos.vc][i]}</a>`).join('')}</div></div></div>`
         + section(t('Nuestros proyectos', 'Els nostres projectes', 'Our projects'), grid(projects))
-        + section(t('Actualidad', 'Actualitat', 'News'), grid([card({ tag: t('25 de agosto de 2026', '25 d’agost de 2026', '25 August 2026'), title: t('La Junta presenta Placeta Junior', 'La Junta presenta Placeta Junior', 'The board introduces Placeta Junior'), text: t('Un proyecto educativo y audiovisual que parte de preguntas cotidianas, como por qué el mar es azul. Candela acompaña cada descubrimiento.', 'Un projecte educatiu i audiovisual que parteix de preguntes quotidianes, com per què el mar és blau. La Candela acompanya cada descoberta.', 'An educational media project that starts from everyday questions, such as why the sea is blue. Candela guides each discovery.') })]))
-        + section(t('Seis ámbitos', 'Sis àmbits', 'Six areas'), grid(areas))
+        + section(t('Actualidad', 'Actualitat', 'News'), grid([card({ href: url('junior'), more: t('Leer más', 'Llegir més', 'Read more'), tag: t('25 de agosto de 2026', '25 d’agost de 2026', '25 August 2026'), title: t('La Junta presenta Placeta Junior', 'La Junta presenta Placeta Junior', 'The board introduces Placeta Junior'), text: t('Un proyecto educativo y audiovisual que parte de preguntas cotidianas, como por qué el mar es azul. Candela acompaña cada descubrimiento.', 'Un projecte educatiu i audiovisual que parteix de preguntes quotidianes, com per què el mar és blau. La Candela acompanya cada descoberta.', 'An educational media project that starts from everyday questions, such as why the sea is blue. Candela guides each discovery.') })]))
+        + section(t('Seis ámbitos', 'Sis àmbits', 'Six areas'), grid(areas).replace('class="grid"', 'class="grid areas"'))
         + collaborate,
     },
     { slug: 'proyectos', title: t('Proyectos', 'Projectes', 'Projects'), desc: t('Todos los proyectos del Grupo de La Placeta.', 'Tots els projectes del Grup de La Placeta.', 'All La Placeta Group projects.'),
-      body: hero({ eyebrow: t('Ecosistema', 'Ecosistema', 'Ecosystem'), title: t('Muchas formas de participar', 'Moltes maneres de participar', 'Many ways to take part'), lead: t('Cada proyecto tiene su espacio y todos comparten una intención: crear algo útil y cercano.', 'Cada projecte té el seu espai i tots comparteixen una intenció: crear alguna cosa útil i propera.', 'Each project has its own space and all share one aim: to make something useful and close to people.') }) + section('', grid(projects)) + collaborate },
+      body: hero({ eyebrow: t('Ecosistema', 'Ecosistema', 'Ecosystem'), title: t('Muchas formas de participar', 'Moltes maneres de participar', 'Many ways to take part'), lead: t('Cada proyecto tiene su espacio y todos comparten una intención: crear algo útil y cercano.', 'Cada projecte té el seu espai i tots comparteixen una intenció: crear alguna cosa útil i propera.', 'Each project has its own space and all share one aim: to make something useful and close to people.') }) + section(t('Todos los proyectos', 'Tots els projectes', 'All projects'), grid(projects)) + collaborate },
     detail({ slug: 'placetaid', title: 'PlacetaID', eyebrow: t('Identidad digital', 'Identitat digital', 'Digital identity'),
       lead: t('Un solo acceso para los servicios del ecosistema, con control sobre tus datos personales.', 'Un sol accés per als serveis de l’ecosistema, amb control sobre les teves dades personals.', 'One sign-in for the ecosystem’s services, with control over your personal data.'),
       visual: logos.pid, actions: btn('#alta', t('Darme de alta', 'Donar-me d’alta', 'Sign up')) + btn(PLACETAID, t('Acceder', 'Accedir', 'Sign in'), true), extra: signup }),

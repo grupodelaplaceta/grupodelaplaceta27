@@ -1,4 +1,5 @@
 // Genera la web estática en /dist (es, ca, en). Sin dependencias: node build.mjs
+import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { pages, ui } from './src/content.mjs';
 
@@ -9,7 +10,23 @@ const path = (lang, slug) => (lang === 'es' ? '' : `/${lang}`) + (slug ? `/${slu
 
 rmSync('dist', { recursive: true, force: true });
 cpSync('public', 'dist', { recursive: true });
-writeFileSync('dist/styles.css', readFileSync('src/styles.css'));
+// CSS y JS con huella en el nombre: se cachean un año y cada cambio estrena URL.
+const hashed = (src, ext) => {
+  const data = readFileSync(src);
+  const name = `/assets/${src.split('/').pop().replace(/\.\w+$/, '')}.${createHash('sha256').update(data).digest('hex').slice(0, 10)}.${ext}`;
+  mkdirSync('dist/assets', { recursive: true });
+  writeFileSync('dist' + name, data);
+  return name;
+};
+const CSS = hashed('src/styles.css', 'css');
+const APP = hashed('public/app.js', 'js');
+rmSync('dist/app.js');
+const LOCALE = { es: 'es_ES', ca: 'ca_ES', en: 'en_GB' };
+writeFileSync('dist/manifest.webmanifest', JSON.stringify({
+  name: 'Grupo de La Placeta', short_name: 'La Placeta', start_url: '/', display: 'standalone', lang: 'es',
+  background_color: '#ffffff', theme_color: '#250e62',
+  icons: [{ src: '/favicon.png', sizes: '192x192', type: 'image/png' }, { src: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+}));
 
 for (const lang of LANGS) {
   // t('es', 'ca', 'en') devuelve el texto del idioma actual
@@ -29,16 +46,17 @@ for (const lang of LANGS) {
 <title>${fullTitle}</title>
 <meta name="description" content="${desc}">
 ${slug === '404' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${SITE}${url(slug)}">${alternates}<link rel="alternate" hreflang="x-default" href="${SITE}${path('es', slug)}">`}
-<meta property="og:type" content="website"><meta property="og:title" content="${fullTitle}"><meta property="og:description" content="${desc}">
-<meta property="og:url" content="${SITE}${url(slug)}"><meta property="og:image" content="${SITE}/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Grupo de La Placeta"><meta property="og:locale" content="${LOCALE[lang]}"><meta property="og:title" content="${fullTitle}"><meta property="og:description" content="${desc}">
+<meta property="og:url" content="${SITE}${url(slug)}"><meta property="og:image" content="${SITE}/img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Grupo de La Placeta"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#250e62">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="${CSS}">
 <script src="/js.js"></script>
-<script src="/app.js" defer></script>
+<script src="${APP}" defer></script>
 ${slug ? '' : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'NGO', name: 'Grupo de La Placeta', url: SITE, taxID: 'G27566900', email: 'junta@laplaceta.org', address: { '@type': 'PostalAddress', addressLocality: 'Tarragona', addressCountry: 'ES' } })}</script>`}
 </head>
 <body>
@@ -63,6 +81,8 @@ ${u.footer}
 }
 
 const slugs = pages(() => '', () => '').map(p => p.slug).filter(s => s !== '404');
-writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${LANGS.flatMap(l => slugs.map(s => `<url><loc>${SITE}${path(l, s)}</loc></url>`)).join('')}</urlset>`);
+const today = new Date().toISOString().slice(0, 10);
+const alt = s => LANGS.map(l => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${path(l, s)}"/>`).join('');
+writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${LANGS.flatMap(l => slugs.map(s => `<url><loc>${SITE}${path(l, s)}</loc><lastmod>${today}</lastmod>${alt(s)}</url>`)).join('')}</urlset>`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`OK: ${slugs.length * LANGS.length} páginas en dist/ (${SITE})`);
