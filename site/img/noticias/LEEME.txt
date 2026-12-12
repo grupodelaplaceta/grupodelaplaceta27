@@ -1,0 +1,1 @@
+Copia aquí las portadas de las noticias (jpg 16:9, p. ej. junior.jpg) y se mostrarán automáticamente; si falta el archivo se usa la portada con logo.

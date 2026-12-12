@@ -1,26 +1,131 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node build.mjs",
-  "outputDirectory": "dist",
-  "cleanUrls": true,
+  "outputDirectory": "site",
+  "cleanUrls": false,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/pid", "destination": "/placetaid" },
-    { "source": "/ambitos", "destination": "/" }
+    {
+      "source": "/pid",
+      "destination": "/placetaid.html"
+    },
+    {
+      "source": "/placetaid",
+      "destination": "/placetaid.html"
+    },
+    {
+      "source": "/ambitos",
+      "destination": "/plan-2027.html"
+    },
+    {
+      "source": "/plan-2027",
+      "destination": "/plan-2027.html"
+    },
+    {
+      "source": "/junta",
+      "destination": "/asociacion.html"
+    },
+    {
+      "source": "/aviso-legal",
+      "destination": "/aviso-legal.html"
+    },
+    {
+      "source": "/actualidad",
+      "destination": "/noticias.html"
+    },
+    {
+      "source": "/actualidad/:slug",
+      "destination": "/noticias.html"
+    },
+    {
+      "source": "/proyectos",
+      "destination": "/#proyectos"
+    },
+    {
+      "source": "/proyectos/banco",
+      "destination": "/proyecto.html#banco"
+    },
+    {
+      "source": "/proyectos/placetaedu",
+      "destination": "/proyecto.html#placetaedu"
+    },
+    {
+      "source": "/ca",
+      "destination": "/"
+    },
+    {
+      "source": "/en",
+      "destination": "/"
+    },
+    {
+      "source": "/ca/:p*",
+      "destination": "/"
+    },
+    {
+      "source": "/en/:p*",
+      "destination": "/"
+    }
   ],
   "headers": [
-    { "source": "/(.*)", "headers": [
-      { "key": "Content-Security-Policy", "value": "default-src 'self'; connect-src 'self' https://placetaid-web-plan2027.vercel.app; img-src 'self' https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" },
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-      { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
-      { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" },
-      { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
-      { "key": "X-Frame-Options", "value": "DENY" }
-    ] },
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }] },
-    { "source": "/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; connect-src 'self' https://placetaid-web-plan2027.vercel.app https://one.laplaceta.org; img-src 'self' data: https://i.ytimg.com; media-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "source": "/(css|js)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    }
   ]
 }
