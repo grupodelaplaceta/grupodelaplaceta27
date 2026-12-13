@@ -173,10 +173,10 @@ function news(){
   <div class="news">${list.map((n,i)=>newsCard(n,i,i==0&&!ncat)).join("")}</div></div></section>`;
   $$("#nc .chip").forEach(b=>b.onclick=()=>{ncat=b.dataset.c;news()});return}
  const n=all[k],pr=all[k+1],nx=all[k-1],title=L(n.t),rel=all.filter(x=>x!==n).slice(0,3);document.title=title+" · Grupo de La Placeta";
- const cv=n.cover||DEFCOV,bn=`<img class="bimg" src="${n.img||DEFIMG}" alt="" data-defimg="1">`;const bp=L(n.b).map(p=>`<p>${esc(p)}</p>`);const fg=(n.imgs||[]).map(i=>`<figure class="inimg"><img src="${i.src}" alt="${esc(i.alt||"")}" loading="lazy">${i.cap?`<figcaption>${esc(L(i.cap))}</figcaption>`:""}</figure>`);bp.splice(Math.min(2,bp.length),0,...fg);
+ const cv=n.cover||DEFCOV,bn=`<img class="bimg" src="${n.img||DEFIMG}" alt="" data-defimg="1">`;const bp=L(n.b).map(p=>p.startsWith("## ")?`<h2>${esc(p.slice(3))}</h2>`:`<p>${esc(p)}</p>`);const fg=(n.imgs||[]).map(i=>`<figure class="inimg"><img src="${i.src}" alt="${esc(i.alt||"")}" loading="lazy">${i.cap?`<figcaption>${esc(L(i.cap))}</figcaption>`:""}</figure>`);bp.splice(Math.min(2,bp.length),0,...fg);
  main().innerHTML=`<article class="artpage"><div class="wrap artw"><a class="back" href="#noticias" id="bk">${t("back")}</a><div class="meta"><span class="pill">${esc(n.cat)}</span><span>${fmt(n.date)}</span><span>· ${mins(n)} ${t("min")}</span></div><h1>${title}</h1>${(()=>{const b0=norm(L(n.b)[0]||""),s0=norm(L(n.s)).slice(0,28);return b0.includes(s0)?"":`<p class="stand">${L(n.s)}</p>`})()}
   ${bn?`<figure class="banner">${bn}</figure>`:""}${shareBar(title)}<div class="body">${bp.join("")}</div>
-  ${n.link?`<p class="artcta"><a class="btn acc" href="${n.link}">${n.link.startsWith("http")?t("enter"):t("planCta")}</a></p>`:""}</div>
+  ${n.link?`<p class="artcta"><a class="btn acc" href="${n.link}">${n.cta?L(n.cta):n.link.startsWith("http")?t("enter"):t("planCta")}</a></p>`:""}</div>
   ${rel.length?`<div class="wrap relw"><h2 class="relh">${t("related")}</h2><div class="news">${rel.map(n=>newsCard(n)).join("")}</div></div>`:""}</article>`;
  wireShare(title);reveal();
  $("#bk").onclick=e=>{e.preventDefault();location.hash="noticias"};window.scrollTo(0,0);

@@ -799,3 +799,4 @@ a.lk{color:inherit;text-decoration:underline;text-underline-offset:3px;font:inhe
 .vcard .pp,.stile .pp{transition:transform .25s,opacity .25s}.vcard:hover .pp,.stile:hover .pp{transform:scale(1.15)}
 .vhero .cta{flex-wrap:wrap}.btn[data-fav][aria-pressed=true]{background:#ffffff26}
 @media(max-width:700px){.vsearch{margin-left:0;width:100%}}
+.artpage .body h2{font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:1.2;margin:1.8em 0 .5em;color:var(--ink)}
