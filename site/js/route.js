@@ -1,0 +1,1 @@
+(function(){var m=document.querySelector('meta[name="lp-route"]');if(m&&!location.hash)try{history.replaceState(null,"",location.pathname+m.content)}catch(e){location.hash=m.content}})();

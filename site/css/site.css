@@ -800,3 +800,9 @@ a.lk{color:inherit;text-decoration:underline;text-underline-offset:3px;font:inhe
 .vhero .cta{flex-wrap:wrap}.btn[data-fav][aria-pressed=true]{background:#ffffff26}
 @media(max-width:700px){.vsearch{margin-left:0;width:100%}}
 .artpage .body h2{font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:1.2;margin:1.8em 0 .5em;color:var(--ink)}
+/* v17 móvil: noticias siempre de dos en dos, sin tarjeta suelta */
+@media(max-width:700px){
+ .news.homen .nitem:nth-child(n+3),.relw .news .nitem:nth-child(n+3){display:none!important}
+ .news:not(.homen):not(.relw .news) .nitem:last-child:nth-child(odd){grid-column:1/-1!important}
+ .news:not(.homen):not(.relw .news) .nitem:last-child:nth-child(odd) .pic{aspect-ratio:21/9!important}
+}

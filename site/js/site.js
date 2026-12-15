@@ -22,7 +22,7 @@ const main=()=>$("#main");
 
 /* ---------- contenido migrado de la web anterior ---------- */
 const LX=(slug)=>{const X=window.LPX||{};return (X[lang]&&X[lang][slug])||(X.es&&X.es[slug])||null};
-const ROUTE={junior:"proyecto.html#junior",nexe:"proyecto.html#nexe",banco:"proyecto.html#banco",placetaedu:"proyecto.html#placetaedu",placetaid:"placetaid.html",asociacion:"asociacion.html",colabora:"colabora.html",contenidos:"contenidos.html",proyectos:"proyecto.html",privacidad:"documentos.html#aceptar","aviso-legal":"documentos.html#aceptar"};
+const ROUTE={junior:"proyecto-junior.html",nexe:"proyecto-nexe.html",banco:"proyecto-banco.html",placetaedu:"proyecto-placetaedu.html",placetaid:"placetaid.html",asociacion:"asociacion.html",colabora:"colabora.html",contenidos:"contenidos.html",proyectos:"proyecto.html",privacidad:"documentos.html#aceptar","aviso-legal":"documentos.html#aceptar"};
 const href=h=>{if(!h)return"";if(h==="#alta")return"placetaid.html#alta";if(h[0]!=="@")return h;const [a,b]=h.slice(1).split("#");return(ROUTE[a]||a)+(b?"#"+b:"")};
 function storyHtml(sec){const it=[];
  (sec.paras||[]).forEach(p=>it.push(`<p>${p}</p>`));
@@ -61,7 +61,7 @@ function header(){
 function footer(){
  $("#ft").innerHTML=`<div class="wrap"><div class="fcta"><div><h3>${t("altaT")}</h3><p>${t("altaP")}</p></div><a class="btn big" href="placetaid.html#alta">${ico("id","s")}${t("altaB")}</a></div>
  <div class="cols"><div class="fb"><img src="img/logo-claro.png" alt="Grupo de La Placeta · Plan 2027" width="526" height="571"><p>${t("asoP")}</p><p class="fmail"><a href="mailto:junta@laplaceta.org">${ico("mail","xs")}junta@laplaceta.org</a></p></div>
- <div><h4>${t("fP")}</h4><ul class="fl">${D.PROJ.map(p=>`<li><a href="${p.s=="placetaid"?"placetaid.html":"proyecto.html#"+p.s}">${p.n}</a></li>`).join("")}</ul></div>
+ <div><h4>${t("fP")}</h4><ul class="fl">${D.PROJ.map(p=>`<li><a href="${p.s=="placetaid"?"placetaid.html":"proyecto-"+p.s+".html"}">${p.n}</a></li>`).join("")}</ul></div>
  <div><h4>${tr("Explora","Explora","Explore")}</h4><ul class="fl"><li><a href="plan-2027.html">${t("plan")}</a></li><li><a href="noticias.html">${t("news")}</a></li><li><a href="contenidos.html">${t("vod")}</a></li><li><a href="galeria.html">${t("gal")}</a></li><li><a href="asociacion.html">${t("aso")}</a></li></ul></div>
  <div><h4>${t("fG")}</h4><ul class="fl"><li><a href="placetaid.html#alta">${t("alta")}</a></li><li><a href="documentos.html">${t("docN")}</a></li><li><a href="transparencia.html">${t("trans")}</a></li><li><a href="colabora.html">${t("col")}</a></li></ul></div></div>
  <div class="fbar"><p class="legalline">${t("rights")}</p><ul class="flegal">${["aviso","priv","cook","cred"].map(k=>`<li><a class="lk" href="${LP_PAGE[k]}">${t(k)}</a></li>`).join("")}</ul><button class="totop" id="tt" aria-label="↑">${ico("chev","s")}</button></div></div>`;
@@ -89,7 +89,7 @@ function home(){
   <div class="news homen">${sorted.slice(0,3).map(n=>newsCard(n)).join("")}</div></div></section>
  ${altaBand()}
  <section class="sec alt tight" id="proyectos"><div class="wrap"><div class="sechead"><div><span class="kick">${ico("home","xs")}${t("proy")}</span><h2>${t("projT")}</h2></div></div>
-  <div class="grid projg">${D.PROJ.map(p=>`<a class="card pc" href="${p.s=="placetaid"?"placetaid.html":"proyecto.html#"+p.s}"><span class="row">${pmark(p)}<span class="pill">${L(p.c)}</span></span><h3>${p.n}</h3><p>${L(p.d)}</p><span class="go">${t("enter")}</span></a>`).join("")}</div></div></section>
+  <div class="grid projg">${D.PROJ.map(p=>`<a class="card pc" href="${p.s=="placetaid"?"placetaid.html":"proyecto-"+p.s+".html"}"><span class="row">${pmark(p)}<span class="pill">${L(p.c)}</span></span><h3>${p.n}</h3><p>${L(p.d)}</p><span class="go">${t("enter")}</span></a>`).join("")}</div></div></section>
  <section class="sec tight"><div class="wrap"><div class="sechead"><div><span class="kick">${ico("photo","xs")}${t("gal")}</span><h2>${t("galT")}</h2></div><a class="more" href="galeria.html">${t("allF")} →</a></div>
   ${rail(D.ALB.map(albumCard).join(""),t("galT"),"albr")}</div></section>
  <section class="sec dark tight"><div class="wrap"><div class="sechead"><div><span class="kick">${ico("play","xs")}${t("vod")}</span><h2>${t("vodT")}</h2></div><a class="more" href="contenidos.html">${t("vodAll")} →</a></div>
@@ -114,17 +114,17 @@ function ph(a,i){const [w,h]=RAT[(a*3+i)%RAT.length],c=PAL[(a+i)%5],c2=PAL[(a+i+
  return "data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="${c}"/><circle cx="${w*.9}" cy="${h*.1}" r="${Math.min(w,h)*.2}" fill="${c2}" opacity=".5"/><path d="${p}Z" fill="#fff" opacity=".9"/><text x="${w/2}" y="${h-28}" text-anchor="middle" font-family="Sora,sans-serif" font-weight="700" font-size="22" fill="#fff" opacity=".85">Foto de ejemplo ${i+1}</text></svg>`)}
 const photo=(ai,i)=>{const a=D.ALB[ai],p=a.photos[i];return{src:p.src||ph(ai,i),video:p.video||"",alt:L(p.alt)||`${L(a.t)} · ${i+1}`,cap:L(p.cap)||""}};
 const isEx=a=>a.photos.every(p=>!p.src);
-function albumCard(a){const ai=D.ALB.indexOf(a);return `<a class="album" data-ai="${ai}" href="galeria.html#album-${a.id}"><div class="mos" role="button" tabindex="0" aria-label="${esc(L(a.t))}">${[0,1,2].map(i=>`<img src="${photo(ai,i%a.photos.length).src}" alt="" loading="lazy">`).join("")}</div><div class="tx"><h3>${L(a.t)}</h3><div class="meta"><span>${fmt(a.date)}</span><span>· ${a.photos.length} ${t("photos")}</span></div>${a.info?`<div class="meta"><span>${a.info}</span></div>`:""}</div></a>`}
-function photoBtn(ai,i,lnk){const p=photo(ai,i),T=lnk?"a":"button";return `<${T} class="ph1" ${lnk?`href="#album-${D.ALB[ai].id}"`:""} data-a="${ai}" data-i="${i}" aria-label="${esc(p.alt)}">${p.video?`<video src="${p.video}" poster="${p.src}" autoplay loop muted playsinline preload="metadata" disablepictureinpicture aria-label="${esc(p.alt)}"></video>`:`<img src="${p.src}" alt="${esc(p.alt)}" loading="lazy">`}</${T}>`}
+function albumCard(a){const ai=D.ALB.indexOf(a);return `<a class="album" data-ai="${ai}" href="album-${a.id}.html"><div class="mos" role="button" tabindex="0" aria-label="${esc(L(a.t))}">${[0,1,2].map(i=>`<img src="${photo(ai,i%a.photos.length).src}" alt="" loading="lazy">`).join("")}</div><div class="tx"><h3>${L(a.t)}</h3><div class="meta"><span>${fmt(a.date)}</span><span>· ${a.photos.length} ${t("photos")}</span></div>${a.info?`<div class="meta"><span>${a.info}</span></div>`:""}</div></a>`}
+function photoBtn(ai,i,lnk){const p=photo(ai,i),T=lnk?"a":"button";return `<${T} class="ph1" ${lnk?`href="album-${D.ALB[ai].id}.html"`:""} data-a="${ai}" data-i="${i}" aria-label="${esc(p.alt)}">${p.video?`<video src="${p.video}" poster="${p.src}" autoplay loop muted playsinline preload="metadata" disablepictureinpicture aria-label="${esc(p.alt)}"></video>`:`<img src="${p.src}" alt="${esc(p.alt)}" loading="lazy">`}</${T}>`}
 function gallery(){
  const m=location.hash.match(/^#album-([a-z0-9-]+)$/),ai=m?D.ALB.findIndex(a=>a.id==m[1]):-1;
  document.title=t("galT")+" · Grupo de La Placeta";
  if(ai<0){main().innerHTML=`<section class="sec tight"><div class="wrap"><div class="sechead"><div><span class="kick">${ico("photo","xs")}${t("gal")}</span><h1 class="h1s">${t("galT")}</h1></div><p>${t("galP")}</p></div>
-  ${D.ALB.map((a,k)=>`<div class="albrow"><div class="sechead mini"><h2><a href="#album-${a.id}">${L(a.t)}</a></h2><span class="meta">${fmt(a.date)}${a.info?" · "+a.info:""} · ${a.photos.length} ${t("photos")}</span></div>${rail(a.photos.map((_,i)=>photoBtn(k,i)).join(""),L(a.t),"photor")}</div>`).join("")}</div></section>`}
+  ${D.ALB.map((a,k)=>`<div class="albrow"><div class="sechead mini"><h2><a href="album-${a.id}.html">${L(a.t)}</a></h2><span class="meta">${fmt(a.date)}${a.info?" · "+a.info:""} · ${a.photos.length} ${t("photos")}</span></div>${rail(a.photos.map((_,i)=>photoBtn(k,i)).join(""),L(a.t),"photor")}</div>`).join("")}</div></section>`}
  else{const a=D.ALB[ai];
  main().innerHTML=`<section class="sec tight"><div class="wrap"><a class="more" href="#albums" id="bk">${t("backG")}</a><div class="sechead" style="margin-top:14px"><div><span class="kick">${ico("photo","xs")}${t("albums")}</span><h1 class="h1s">${L(a.t)}</h1></div><p>${fmt(a.date)}${a.info?" · "+a.info:""} · ${a.photos.length} ${t("photos")}</p></div>
   ${isEx(a)?`<p class="tagex">${t("ex")}</p>`:""}${rail(a.photos.map((_,i)=>photoBtn(ai,i)).join(""),L(a.t),"photor big")}</div></section>`;
- $("#bk").onclick=e=>{e.preventDefault();location.hash="albums"}}
+ $("#bk").href="galeria.html"}
  $$("button.ph1").forEach(b=>b.onclick=()=>lightbox(+b.dataset.a,+b.dataset.i));wireRails();
 }
 document.addEventListener("click",e=>{const cl=e.target.closest("[data-close]");if(cl){const dd=cl.closest("dialog");if(dd)dd.close()}});
@@ -158,11 +158,11 @@ const RO={banco:"banco",placetaedu:"edu",nexe:"nexe",placetaid:"pid"};
 const pmark=p=>RO[p.s]?`<img class="plogo ros" src="img/proy/r-${RO[p.s]}.png" alt="${esc(p.n)}">`:`<img class="plogo" src="${p.img}" alt="${esc(p.n)}">`;
 const DEFIMG="img/noticias/default.jpg";
 const DEFCOV={src:"img/logo-claro.png",bg:"#250e62"};
-function newsCard(n,i,f){return `<a class="nitem${f?" feat":""}" href="noticias.html#noticia-${n.id}"><div class="pic ph${n.img?" hasimg":""}"><span class="pcat">${esc(n.cat)}</span><img class="pimg" src="${n.img||DEFIMG}" alt="" loading="lazy" data-defimg="1"></div><div class="tx"><div class="meta"><span>${fmt(n.date)}</span><span>· ${mins(n)} ${t("min")}</span></div><h3>${L(n.t)}</h3><p>${L(n.s)}</p><span class="go">${t("read")}</span></div></a>`}
-function shareBar(title){const u=encodeURIComponent(location.href.split("#")[0]+location.hash),x=encodeURIComponent(title);
+function newsCard(n,i,f){return `<a class="nitem${f?" feat":""}" href="noticia-${n.id}.html"><div class="pic ph${n.img?" hasimg":""}"><span class="pcat">${esc(n.cat)}</span><img class="pimg" src="${n.img||DEFIMG}" alt="" loading="lazy" data-defimg="1"></div><div class="tx"><div class="meta"><span>${fmt(n.date)}</span><span>· ${mins(n)} ${t("min")}</span></div><h3>${L(n.t)}</h3><p>${L(n.s)}</p><span class="go">${t("read")}</span></div></a>`}
+function shareBar(title){const u=encodeURIComponent(ORIGIN+"/"+staticUrl()),x=encodeURIComponent(title);
  const L2=[["WhatsApp","https://wa.me/?text="+x+"%20"+u,"M"],["Telegram","https://t.me/share/url?url="+u+"&text="+x],["X","https://twitter.com/intent/tweet?url="+u+"&text="+x],["Facebook","https://www.facebook.com/sharer/sharer.php?u="+u],["LinkedIn","https://www.linkedin.com/sharing/share-offsite/?url="+u],["Email","mailto:?subject="+x+"&body="+u]];
  return `<div class="share" role="group" aria-label="${t("share")}"><span class="sh">${ico("share","s")}${t("share")}</span>${navigator.share?`<button class="chip fill" id="nsh">${t("share")}</button>`:""}${L2.map(l=>`<a class="chip" href="${l[1]}" rel="noopener" target="_blank">${l[0]}</a>`).join("")}<button class="chip" id="cpl">${t("copyL")}</button></div>`}
-function wireShare(title){const c=$("#cpl");if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);c.textContent=t("copied")}catch(e){c.textContent=location.href}setTimeout(()=>c.textContent=t("copyL"),2200)};const s=$("#nsh");if(s)s.onclick=()=>navigator.share({title,url:location.href}).catch(()=>{})}
+function wireShare(title){const c=$("#cpl");if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(ORIGIN+"/"+staticUrl());c.textContent=t("copied")}catch(e){c.textContent=ORIGIN+"/"+staticUrl()}setTimeout(()=>c.textContent=t("copyL"),2200)};const s=$("#nsh");if(s)s.onclick=()=>navigator.share({title,url:ORIGIN+"/"+staticUrl()}).catch(()=>{})}
 function news(){
  const m=location.hash.match(/^#noticia-([a-z0-9-]+)$/),all=[...D.NEWS].sort((a,b)=>b.date.localeCompare(a.date)),k=m?all.findIndex(n=>n.id==m[1]):-1;
  if(k<0){
@@ -179,7 +179,7 @@ function news(){
   ${n.link?`<p class="artcta"><a class="btn acc" href="${n.link}">${n.cta?L(n.cta):n.link.startsWith("http")?t("enter"):t("planCta")}</a></p>`:""}</div>
   ${rel.length?`<div class="wrap relw"><h2 class="relh">${t("related")}</h2><div class="news">${rel.map(n=>newsCard(n)).join("")}</div></div>`:""}</article>`;
  wireShare(title);reveal();
- $("#bk").onclick=e=>{e.preventDefault();location.hash="noticias"};window.scrollTo(0,0);
+ $("#bk").href="noticias.html";window.scrollTo(0,0);
 }
 
 /* ---------- Plan 2027 ---------- */
@@ -210,7 +210,7 @@ function plan(){
 function ficha(i,noHash){
  i=(i+27)%27;const P=D.PLAN[lang],a=P[i],k=D.PLAN_AREA[i],d=dlg();d.dataset.i=i;
  d.innerHTML=`<button class="x" aria-label="${t("close")}"  data-close="1">✕</button><div class="dhd"><div class="num">${pad(i)}</div><span class="pill">${aico(k,"xs")}${L(D.AREAS[k])}</span></div>
- <div class="din"><h2 id="dt">${a[0]}</h2><p>${a[1]}</p>${(()=>{const ps=D.PROJ.filter(p=>(D.PLAN_PROJ[p.s]||[]).includes(i));const web=(D.PLAN_WEB||[]).includes(i);return ps.length||web?`<div class="pj"><span>${tr("Proyectos que lo hacen realidad","Projectes que ho fan realitat","Projects that deliver it")}</span>${ps.map(p=>`<a href="${p.u}">${pmark(p)}<b>${p.n}</b></a>`).join("")}${web?`<a href="index.html"><i class="ro"></i><b>${tr("Web de Grupo de La Placeta","Web del Grup de La Placeta","Grupo de La Placeta website")}</b></a>`:""}</div>`:""})()}${(()=>{const as=D.PLAN_ACT.filter(a=>a.areas.includes(i));return as.length?`<div class="pj pa"><span>${tr("Actividades","Activitats","Activities")}</span>${as.map(a=>`<a href="galeria.html#album-${a.album}"><b>${L(a.t)}</b></a>`).join("")}</div>`:""})()}<button class="btn ghost sm" id="cp">${t("copy")}</button><h3>${t("others")} ${L(D.AREAS[k]).toLowerCase()}</h3>
+ <div class="din"><h2 id="dt">${a[0]}</h2><p>${a[1]}</p>${(()=>{const ps=D.PROJ.filter(p=>(D.PLAN_PROJ[p.s]||[]).includes(i));const web=(D.PLAN_WEB||[]).includes(i);return ps.length||web?`<div class="pj"><span>${tr("Proyectos que lo hacen realidad","Projectes que ho fan realitat","Projects that deliver it")}</span>${ps.map(p=>`<a href="${p.u}">${pmark(p)}<b>${p.n}</b></a>`).join("")}${web?`<a href="index.html"><i class="ro"></i><b>${tr("Web de Grupo de La Placeta","Web del Grup de La Placeta","Grupo de La Placeta website")}</b></a>`:""}</div>`:""})()}${(()=>{const as=D.PLAN_ACT.filter(a=>a.areas.includes(i));return as.length?`<div class="pj pa"><span>${tr("Actividades","Activitats","Activities")}</span>${as.map(a=>`<a href="album-${a.album}.html"><b>${L(a.t)}</b></a>`).join("")}</div>`:""})()}<button class="btn ghost sm" id="cp">${t("copy")}</button><h3>${t("others")} ${L(D.AREAS[k]).toLowerCase()}</h3>
  <div class="rel">${P.map((b,j)=>D.PLAN_AREA[j]==k&&j!=i?`<button data-j="${j}">${pad(j)} · ${b[0].replace(/^(Fomento|Foment|Promoting) (de la |del |de les |de l'|dels |de |d'|the )?/i,"")}</button>`:"").join("")}</div>
  <div class="pn"><button class="btn sm" data-j="${i-1}">← ${pad((i+26)%27)}</button><button class="btn sm" data-j="${i+1}">${pad((i+1)%27)} →</button></div></div>`;
  d.setAttribute("aria-labelledby","dt");
@@ -359,7 +359,7 @@ function proj(){
   <div class="plogo-big rise r2${RO[p.s]?" isros":" word"}">${RO[p.s]?`<img src="img/proy/r-${RO[p.s]}.png" alt="${esc(p.n)}">`:`<img src="${p.img}" alt="${esc(p.n)}">`}</div></div></section>
  ${o.sections.map(x=>secHtml(x,1)).join("")}${(D.PLAN_PROJ[p.s]||[]).length?`<section class="sec tight story"><div class="wrap sw"><h2>${tr("Ámbitos del Plan 2027","Àmbits del Pla 2027","Plan 2027 areas")}</h2><div class="sb"><p>${tr("Este proyecto da forma a los siguientes ámbitos del Plan 2027:","Aquest projecte dona forma als àmbits següents del Pla 2027:","This project delivers the following Plan 2027 areas:")}</p><ul class="ambl">${D.PLAN_PROJ[p.s].map(i=>`<li><a href="plan-2027.html#ambito-${pad(i)}"><b>${pad(i)}</b><span>${D.PLAN[lang][i][0]}</span></a></li>`).join("")}</ul></div></div></section>`:""}
  <section class="sec alt tight"><div class="wrap"><div class="sechead"><div><span class="kick">${ico("home","xs")}${t("proy")}</span><h2>${tr("Otros proyectos","Altres projectes","Other projects")}</h2></div></div><div class="omp">${others.map(q=>`<a class="om" href="${q.u}">${pmark(q)}<span><b>${q.n}</b><small>${L(q.c)}</small></span><i>→</i></a>`).join("")}</div></div></section>`;
- $("#bk").onclick=e=>{e.preventDefault();location.hash="";proj()};window.scrollTo(0,0);reveal();
+ $("#bk").href="proyecto.html";window.scrollTo(0,0);reveal();
 }
 
 /* ---------- documentación ---------- */
@@ -429,15 +429,21 @@ const R={home,plan,news,gallery,vod,aso,docs,pid,proj,trans,colabora,legalp};
 
 /* ---------- SEO dinámico ---------- */
 const ORIGIN="https://www.laplaceta.org";
+function staticUrl(){const h=location.hash;let m;
+ if(page=="news"&&(m=h.match(/^#noticia-([a-z0-9-]+)$/)))return"noticia-"+m[1]+".html";
+ if(page=="proj"&&/^#[a-z]+$/.test(h))return"proyecto-"+h.slice(1)+".html";
+ if(page=="gallery"&&(m=h.match(/^#album-([a-z0-9-]+)$/)))return"album-"+m[1]+".html";
+ if(page=="plan"&&(m=h.match(/^#ambito-(\d\d)$/)))return"ambito-"+m[1]+".html";
+ return location.pathname.split("/").pop().replace(/^index\.html$/,"")}
 function seo(o){o=o||{};const q=(s,a,v,mk)=>{let e=document.head.querySelector(s);if(!e&&mk){e=document.createElement(mk[0]);e.setAttribute(mk[1],mk[2]);document.head.appendChild(e)}if(e)e.setAttribute(a,v)};
- const ti=o.title||document.title,d=(o.desc||(document.head.querySelector('meta[name=description]')||{}).content||"").slice(0,200),u=ORIGIN+"/"+location.pathname.split("/").pop().replace(/^index\.html$/,""),lc={es:"es_ES",ca:"ca_ES",en:"en_GB"}[lang];
+ const ti=o.title||document.title,d=(o.desc||(document.head.querySelector('meta[name=description]')||{}).content||"").slice(0,200),u=ORIGIN+"/"+staticUrl(),lc={es:"es_ES",ca:"ca_ES",en:"en_GB"}[lang];
  if(o.title)document.title=ti;
  q('meta[name=description]',"content",d,["meta","name","description"]);
  q('meta[property="og:title"]',"content",ti,["meta","property","og:title"]);q('meta[property="og:description"]',"content",d,["meta","property","og:description"]);
  q('meta[property="og:locale"]',"content",lc,["meta","property","og:locale"]);q('meta[property="og:type"]',"content",o.type||"website",["meta","property","og:type"]);
- q('meta[property="og:image"]',"content",ORIGIN+"/"+(o.img||"img/logo-claro.png"),["meta","property","og:image"]);
- q('meta[name="twitter:title"]',"content",ti,["meta","name","twitter:title"]);q('meta[name="twitter:description"]',"content",d,["meta","name","twitter:description"]);
- q('link[rel=canonical]',"href",u,["link","rel","canonical"]);q('meta[property="og:url"]',"content",u+(o.hash||""),["meta","property","og:url"]);
+ q('meta[property="og:image"]',"content",ORIGIN+"/"+(o.img||"img/og.png"),["meta","property","og:image"]);
+ q('meta[name="twitter:title"]',"content",ti,["meta","name","twitter:title"]);const im=ORIGIN+"/"+(o.img||"img/og.png");q('meta[name="twitter:image"]',"content",im,["meta","name","twitter:image"]);q('meta[property="og:image:width"]',"content",o.img?"1200":"1200",["meta","property","og:image:width"]);q('meta[property="og:image:alt"]',"content",ti,["meta","property","og:image:alt"]);q('meta[name="twitter:description"]',"content",d,["meta","name","twitter:description"]);
+ q('link[rel=canonical]',"href",u,["link","rel","canonical"]);q('meta[property="og:url"]',"content",u,["meta","property","og:url"]);
  let j=document.getElementById("ldp");if(j)j.remove();
  if(o.ld){j=document.createElement("script");j.type="application/ld+json";j.id="ldp";j.textContent=JSON.stringify(o.ld);document.head.appendChild(j)}}
 
@@ -461,8 +467,10 @@ function fict(){
 function render(){document.documentElement.lang=lang;const o=$("#dlg");if(o&&o.open)o.close();header();footer();R[page]();wireCar();seoRoute();fict()}
 window.addEventListener("hashchange",()=>{setTimeout(()=>{seoRoute();fict()},0);if(page=="plan"){fromHash()}else if(page=="vod"){vodHash()}else if(page=="proj"){proj()}else if(page=="news"||page=="gallery"){R[page]();window.scrollTo(0,0)}});
 function seoRoute(){
- if(page=="news"){const m=location.hash.match(/^#noticia-([a-z0-9-]+)$/),n=m&&D.NEWS.find(x=>x.id==m[1]);if(n)return seo({title:L(n.t)+" · Grupo de La Placeta",desc:L(n.s),type:"article",img:n.img||(n.cover&&n.cover.src),hash:location.hash,ld:{"@context":"https://schema.org","@type":"NewsArticle",headline:L(n.t),description:L(n.s),datePublished:n.date,inLanguage:lang,image:ORIGIN+"/"+(n.img||(n.cover&&n.cover.src)||"img/logo-claro.png"),author:{"@type":"Organization",name:"Grupo de La Placeta"},publisher:{"@type":"Organization",name:"Grupo de La Placeta",logo:{"@type":"ImageObject",url:ORIGIN+"/img/logo-claro.png"}}}})}
- if(page=="proj"){const p=D.PROJ.find(x=>x.s==location.hash.slice(1)),o=p&&LX(p.s);if(p&&o)return seo({title:p.n+" · Grupo de La Placeta",desc:(o.lead||L(p.d)),hash:location.hash,img:RO[p.s]?"img/proy/r-"+RO[p.s]+".png":p.img,ld:{"@context":"https://schema.org","@type":"WebPage",name:p.n,description:o.lead||L(p.d),isPartOf:{"@type":"WebSite",name:"Grupo de La Placeta",url:ORIGIN+"/"}}})}
+ if(page=="news"){const m=location.hash.match(/^#noticia-([a-z0-9-]+)$/),n=m&&D.NEWS.find(x=>x.id==m[1]);if(n)return seo({title:L(n.t)+" · Grupo de La Placeta",desc:L(n.s),type:"article",img:n.og||"img/og.png",ld:{"@context":"https://schema.org","@type":"NewsArticle",headline:L(n.t),description:L(n.s),datePublished:n.date,inLanguage:lang,image:ORIGIN+"/"+(n.og||"img/og.png"),dateModified:n.date,mainEntityOfPage:ORIGIN+"/"+staticUrl(),articleBody:L(n.b).filter(x=>!x.startsWith("## ")).join(" ").slice(0,1500),author:{"@type":"Organization",name:"Grupo de La Placeta"},publisher:{"@type":"Organization",name:"Grupo de La Placeta",logo:{"@type":"ImageObject",url:ORIGIN+"/img/logo-claro.png"}}}})}
+ if(page=="gallery"){const m=location.hash.match(/^#album-([a-z0-9-]+)$/),a=m&&D.ALB.find(x=>x.id==m[1]);if(a)return seo({title:L(a.t)+" · Galería · Grupo de La Placeta",desc:fmt(a.date)+(a.info?" · "+a.info:"")+" · "+a.photos.length+" "+t("photos")+". "+t("galP"),img:a.og,ld:{"@context":"https://schema.org","@type":"ImageGallery",name:L(a.t),datePublished:a.date,image:ORIGIN+"/"+(a.og||"img/og.png"),isPartOf:{"@type":"WebSite",name:"Grupo de La Placeta",url:ORIGIN+"/"}}})}
+ if(page=="plan"){const m=location.hash.match(/^#ambito-(\d\d)$/),i=m?+m[1]-1:-1;if(i>=0&&i<27){const a=D.PLAN[lang][i];return seo({title:m[1]+" · "+a[0]+" · Plan 2027 · Grupo de La Placeta",desc:a[1],ld:{"@context":"https://schema.org","@type":"WebPage",name:a[0],description:a[1],isPartOf:{"@type":"WebSite",name:"Grupo de La Placeta",url:ORIGIN+"/"}}})}}
+ if(page=="proj"){const p=D.PROJ.find(x=>x.s==location.hash.slice(1)),o=p&&LX(p.s);if(p&&o)return seo({title:p.n+" · Grupo de La Placeta",desc:(o.lead||L(p.d)),img:RO[p.s]?"img/proy/r-"+RO[p.s]+".png":p.img,ld:{"@context":"https://schema.org","@type":"WebPage",name:p.n,description:o.lead||L(p.d),isPartOf:{"@type":"WebSite",name:"Grupo de La Placeta",url:ORIGIN+"/"}}})}
  seo({})}
 render();seoRoute();if(page=="vod")vodHash();
 })();
