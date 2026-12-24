@@ -806,3 +806,5 @@ a.lk{color:inherit;text-decoration:underline;text-underline-offset:3px;font:inhe
  .news:not(.homen):not(.relw .news) .nitem:last-child:nth-child(odd){grid-column:1/-1!important}
  .news:not(.homen):not(.relw .news) .nitem:last-child:nth-child(odd) .pic{aspect-ratio:21/9!important}
 }
+.artpage .body ul,.artpage .body ol{margin:.2em 0 1.1em;padding-left:1.3em;display:grid;gap:.4em;line-height:1.65}
+.artpage .body h3{font-size:1.1rem;margin:1.4em 0 .5em;color:var(--ink)}
